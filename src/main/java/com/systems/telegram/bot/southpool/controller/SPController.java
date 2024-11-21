@@ -148,10 +148,12 @@ public class SPController extends TelegramLongPollingBot {
 			SouthPoolMemberWorkToHome southPoolMemberWorkToHome = persistenceService.getMember(username, SouthPoolMemberWorkToHome.class);
 
 			ReplyKeyboardMarkup replyKeyboardMarkup = new ReplyKeyboardMarkup();
-			message.setReplyMarkup(replyKeyboardMarkup);
+			ArrayList<KeyboardRow> rows = new ArrayList<>();
+			replyKeyboardMarkup.setKeyboard(rows);
 			replyKeyboardMarkup.setSelective(true);
 			replyKeyboardMarkup.setResizeKeyboard(true);
 			replyKeyboardMarkup.setOneTimeKeyboard(true);
+			message.setReplyMarkup(replyKeyboardMarkup);
 
 			if (southPoolMemberHomeToWork == null || southPoolMemberWorkToHome == null) {
 				message.setText(ConstantMessage.notRegisteredMemberMessage());
@@ -708,7 +710,6 @@ public class SPController extends TelegramLongPollingBot {
 
 			SendMessage message = new SendMessage();
 			ReplyKeyboardMarkup replyKeyboardMarkup = new ReplyKeyboardMarkup();
-			//TODO - initialize InlineKeyboard
 			ArrayList<KeyboardRow> rows = new ArrayList<>();
 			replyKeyboardMarkup.setKeyboard(rows);
 			
